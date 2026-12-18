@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import sys
 import tomllib
 from enum import Enum
 from importlib.util import find_spec
@@ -580,8 +581,8 @@ class DesignerApplication:
         self._page.update()
 
 
-def packaged_host_provides_the_desktop_client() -> bool:
-    return os.environ.get("FLET_PLATFORM") is not None
+def the_host_provides_the_client() -> bool:
+    return os.environ.get("FLET_PLATFORM") is not None or sys.platform == "emscripten"
 
 
 def require_the_client_package(client_package: str) -> None:
@@ -616,6 +617,6 @@ def start_graphical_interface(
         )
         return
 
-    if not packaged_host_provides_the_desktop_client():
+    if not the_host_provides_the_client():
         require_the_client_package(DESKTOP_WINDOW_CLIENT_PACKAGE)
     flet.run(main)

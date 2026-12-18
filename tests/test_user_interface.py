@@ -345,6 +345,24 @@ def test_a_packaged_desktop_app_starts_without_the_desktop_client_package(
     assert len(launched) == 1
 
 
+def test_the_app_starts_in_a_browser_without_a_client_package(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import flet
+
+    from pool_heat_exchanger_designer.user_interface import application
+
+    launched = []
+    monkeypatch.setattr(application, "find_spec", lambda name: None)
+    monkeypatch.delenv("FLET_PLATFORM", raising=False)
+    monkeypatch.setattr("sys.platform", "emscripten")
+    monkeypatch.setattr(flet, "run", lambda main: launched.append(main))
+
+    application.start_graphical_interface()
+
+    assert len(launched) == 1
+
+
 @pytest.mark.parametrize(
     ("language", "expected_title"),
     [
