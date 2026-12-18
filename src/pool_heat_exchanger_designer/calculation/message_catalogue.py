@@ -227,7 +227,7 @@ UNIT_SYMBOL_BAR = "bar"
 UNIT_SYMBOL_WATTS_PER_SQUARE_METER_KELVIN = "W/m²K"
 UNIT_SYMBOL_PERCENT = "%"
 UNIT_SYMBOL_DIMENSIONLESS = ""
-SYMBOL_NOT_AVAILABLE = "—"
+SYMBOL_NOT_AVAILABLE = "-"
 
 
 MESSAGE_CATALOGUE: dict[MessageKey, dict[Language, str]] = {
@@ -390,8 +390,8 @@ MESSAGE_CATALOGUE: dict[MessageKey, dict[Language, str]] = {
         Language.TURKISH: "Özellik tablosundaki {value} hücresi bir sayı değil",
     },
     MessageKey.TEMPERATURE_OUTSIDE_TABULATED_RANGE: {
-        Language.ENGLISH: "{temperature} °C is outside the tabulated range {lowest}–{highest} °C",
-        Language.TURKISH: "{temperature} °C tablolanmış {lowest}–{highest} °C aralığının dışında",
+        Language.ENGLISH: "{temperature} °C is outside the tabulated range {lowest} - {highest} °C",
+        Language.TURKISH: "{temperature} °C tablolanmış {lowest} - {highest} °C aralığının dışında",
     },
     MessageKey.DESIGN_CASE_MISSING_SECTIONS: {
         Language.ENGLISH: "Design case is missing the sections {sections}",
@@ -734,8 +734,8 @@ MESSAGE_CATALOGUE: dict[MessageKey, dict[Language, str]] = {
         Language.TURKISH: "Çalışma zarfı",
     },
     MessageKey.ALLOWED_RANGE_BETWEEN: {
-        Language.ENGLISH: "{lowest} – {highest}",
-        Language.TURKISH: "{lowest} – {highest}",
+        Language.ENGLISH: "{lowest} - {highest}",
+        Language.TURKISH: "{lowest} - {highest}",
     },
     MessageKey.ALLOWED_RANGE_AT_MOST: {
         Language.ENGLISH: "≤ {highest}",
@@ -890,12 +890,12 @@ MESSAGE_CATALOGUE: dict[MessageKey, dict[Language, str]] = {
         Language.TURKISH: "Akış düzeni",
     },
     MessageKey.GROUP_POOL_WATER: {
-        Language.ENGLISH: "Pool water · tube side",
-        Language.TURKISH: "Havuz suyu · boru tarafı",
+        Language.ENGLISH: "Pool water, tube side",
+        Language.TURKISH: "Havuz suyu, boru tarafı",
     },
     MessageKey.GROUP_HOT_WATER: {
-        Language.ENGLISH: "Hot water · shell side",
-        Language.TURKISH: "Sıcak su · gövde tarafı",
+        Language.ENGLISH: "Hot water, shell side",
+        Language.TURKISH: "Sıcak su, gövde tarafı",
     },
     MessageKey.GROUP_TUBES: {
         Language.ENGLISH: "Tubes",

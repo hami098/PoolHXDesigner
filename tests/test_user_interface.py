@@ -252,8 +252,8 @@ def test_numbers_are_shown_with_a_fixed_number_of_decimals() -> None:
 
 
 def test_a_missing_or_non_finite_value_renders_as_a_dash_instead_of_crashing() -> None:
-    assert number_text(None, 2) == "—"
-    assert number_text(float("inf"), 2) == "—"
+    assert number_text(None, 2) == "-"
+    assert number_text(float("inf"), 2) == "-"
 
 
 def test_the_schematic_draws_the_return_head_only_for_two_tube_passes() -> None:
